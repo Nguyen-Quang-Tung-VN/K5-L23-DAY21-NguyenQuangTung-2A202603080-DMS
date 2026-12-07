@@ -1,0 +1,23 @@
+layers:
+- name: A_state_frames
+  sample_n: 1432
+  confirmed_errors: 0
+- name: A_landmark_points
+  sample_n: 600
+  confirmed_errors: 0
+  systemic: false
+- name: B_events
+  sample_n: 8
+  confirmed_errors: 0
+permission_ok: true
+reference_ok: true
+guideline_ok: true
+coverage_ok: true
+review_complete: true
+notes:
+- QC lấy mẫu 1432 frame có thể quan sát, 600 điểm và 8 đoạn sự kiện từ bản before.
+  Cùng 8 đoạn sự kiện được kiểm lại sau sửa.
+- State đếm frame sai trạng thái đã phân xử, landmark đếm điểm lỗi cấu trúc hoặc thiếu
+  lý do ngoài ảnh, event đếm đoạn dương sai.
+- Các nhãn tiềm năng ngoài mẫu kiểm và độ chính xác vị trí so với gold nằm ngoài phạm
+  vi phép đo này.

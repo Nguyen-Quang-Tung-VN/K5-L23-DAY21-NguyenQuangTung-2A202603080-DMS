@@ -1,36 +1,33 @@
 # Nhóm 73 · Day 21 DMS
 
-**Bản làm việc.** Mã gói đề `g01`. Máy C dùng CVAT Community 2.74.1, Python 3.14.7, dms_lab 1.1.0 và guideline dms-lab-v1.1.
+Gói đề `g01`, guideline `dms-lab-v1.1`, `dms_lab` 1.1.0 và Python 3.14.7. Bộ nhãn được xuất bằng CVAT Community 2.74.1. Xem [báo cáo nhóm](report.md), [nhật ký review](qc/review_log.csv) và [quyết định QC](qc/qc_summary.json).
+
+## Đóng góp
 
 | Thành viên | Vai trò được phân công | Đóng góp đã xác nhận |
 |---|---|---|
-| A | Nhóm trưởng, c1, pipeline nhóm, bonus và nộp bài | Chờ A cập nhật |
-| B | c2 và bản gán độc lập c1-r2 | Chờ B cập nhật |
-| C | c3, review, phân xử và báo cáo | Chuẩn bị nhãn cho c3 và 4 ảnh, chỉnh 28 điểm trên ảnh LaPa, kiểm hai lượt ZIP, lập nhật ký review và viết phần báo cáo c3. Đang chờ xác minh trực quan và phân xử c1. |
+| A-Nguyễn Quang Tùng | Nhóm trưởng, gán `c1`, chạy pipeline nhóm, phụ trách bonus và nộp bài | Gán `c1`, bàn giao hai ZIP `before` và báo cáo QC lượt đầu của nhóm (`5578611`). |
+| B-Trần Như Thái | Gán `c2` và gán độc lập `c1-r2` | Gán `c2`, gán độc lập `c1-r2` và bàn giao các bản xuất (`7ec9556`). |
+| C-Đỗ Quốc Học | Gán `c3`, review, phân xử và viết báo cáo | Gán `c3`, rà soát và phân xử, tổng hợp và kiểm tra bộ `after`, lập phiếu QC và viết báo cáo nhóm. |
 
-## Các lệnh đã dùng trên máy C
+## Dữ liệu và nguồn bản xuất
 
-Chạy từ gốc repo, dùng Python trong `.venv` với FFmpeg và FFprobe trên PATH. Tài khoản CVAT local được cung cấp qua biến môi trường.
+- `manifest/` chứa bảng clip và ánh xạ frame của gói `g01`. `exports/before/` và `exports/after/` có sáu ZIP mỗi lượt. Mỗi ZIP chỉ có `annotations.xml` đã làm sạch metadata.
+- `exports/overlap/` có hai ZIP `c1-r2` của B. Bộ landmark giữ ba ảnh tổng hợp và các tọa độ gốc sau khi chuẩn hóa liên kết group và ID mặt. Bản độc lập giữ các khác biệt để đo đồng thuận.
+- Các bản nhãn đã sửa của `c1` và `c2` đã được lưu trên CVAT rồi xuất lại thành bốn ZIP annotations-only. Kết quả chuẩn hóa và QC được chạy lại từ đủ sáu ZIP `after` của cả nhóm sau khi làm sạch metadata.
 
-```powershell
-python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21
-python -m dms_lab preflight --cvat on
-python -m dms_lab create-tasks --clips c3
-python -m dms_lab create-tasks --clips c3 --apply
-python -m dms_lab qc --form-template qc/qc_form.csv
-```
+## Chạy lại kết quả
 
-A bổ sung phiên bản trên máy gom bài, các lệnh đã chạy với bộ ZIP cuối và kết quả nhóm trước khi nộp.
-
-## Các lượt xuất riêng của C
-
-Mỗi lượt `before` hoặc `after` có hai ZIP. Đã kiểm từng ZIP chỉ chứa `annotations.xml`, bỏ dữ liệu định danh trong metadata rồi mới chuẩn hóa và kiểm. Thay `LƯỢT` bằng `before` hoặc `after`.
+Chạy từ thư mục gốc repo với môi trường Python đã cài `requirements.txt`. Các lệnh dưới đây ghi kết quả vào `work/verify-nhom73/`.
 
 ```powershell
-python -m dms_lab export --out work/member-c/raw-LƯỢT
-# Sau khi làm sạch ZIP vào exports/LƯỢT
-python -m dms_lab normalize --input exports/LƯỢT --out work/LƯỢT
-python -m dms_lab check --input work/LƯỢT --out reports/LƯỢT
+python -m dms_lab normalize --input submission/exports/before --manifest submission/manifest --out work/verify-nhom73/before
+python -m dms_lab check --input work/verify-nhom73/before --out work/verify-nhom73/qc-before
+python -m dms_lab normalize --input submission/exports/after --manifest submission/manifest --out work/verify-nhom73/after
+python -m dms_lab check --input work/verify-nhom73/after --out work/verify-nhom73/qc-after
+python -m dms_lab normalize --input submission/exports/overlap --manifest submission/manifest --out work/verify-nhom73/overlap
+python -m dms_lab compare --ref work/verify-nhom73/after --pred work/verify-nhom73/overlap --intersect --out work/verify-nhom73/agreement.json
+python -m dms_lab qc --input submission/qc/qc_input_after.yaml --before submission/qc/qc_input_before.yaml --out work/verify-nhom73/qc_summary.json
 ```
 
-Trường `source` trên CVAT và trong gói bàn giao mới là `manual`. Cả hai lượt đã được chuẩn hóa và kiểm lại từ các ZIP trong gói mới. Nếu C chỉnh nhãn trong CVAT sau khi xác minh, cần xuất và kiểm lại bộ `after` trước khi A gom bài.
+Phiếu QC và nhật ký review ghi bằng chứng theo clip, frame hoặc cụm điểm. Hai tệp YAML quy định mẫu số và số lỗi đã xác nhận được dùng để tạo quyết định trước/sau.
