@@ -18,7 +18,7 @@ Nhóm dùng gói `g01`, guideline `dms-lab-v1.1`, ba clip mô phỏng 30 fps và
 | Điểm landmark | 210/600 (35,00%) | 0/600 (0%) |
 | Đoạn sự kiện được rà | 4/8 (50,00%) | 0/8 (0%) |
 
-Mỗi lượt có 1.440 frame, gồm 8 frame `outside` ở `c2`. Tầng landmark đếm các điểm thiếu liên kết với mặt tài xế hoặc thiếu lý do `outside`. Tầng sự kiện kiểm lại cùng tám đoạn của lượt đầu, kể cả các đoạn đã chuyển về `false`. Lượt `after` còn ba sự kiện đạt ngưỡng và một đoạn `pending`.
+Mỗi lượt có 1.440 frame, gồm 8 frame `outside` ở `c2`. Tầng landmark đếm các điểm thiếu liên kết với mặt tài xế hoặc thiếu lý do `outside`. Tầng sự kiện kiểm lại cùng tám đoạn của lượt đầu, kể cả các đoạn đã chuyển về `false`. Lượt `after` còn bốn sự kiện `confirmed` (`c1`: `eyes_closed` 18–33, 278–293 và `yawn` 71–109; `c3`: `yawn` 282–311) và một đoạn `pending` (`c1`: `eyes_closed` 468–479).
 
 `check` ghi 14 cờ trước sửa và 2 cờ sau sửa. Nhật ký ghi 12 cờ đã sửa và hai ca được chấp nhận. Đoạn nhắm mắt `c1` frame 468–479 kéo tới biên clip nên giữ `pending`, còn mắt trái `c3` frame 170 giữ `occluded/hand` theo dấu hiệu che trên ảnh và khung hình lân cận. Ở `c1r`, cụm mắt phải đã được gộp với mặt. Ở `c2r`, box chứa tâm mặt chỉ định được chuyển sang `role=driver`.
 
@@ -26,11 +26,17 @@ QC quyết định **Rework (batch) → Release** trên mẫu đã kiểm. Bản
 
 ## Phân xử và độ đồng thuận
 
-- **`c1`, frame 71–109.** A gán `yawn`, B gán `talk`. Khẩu hình mở hẹp luân phiên theo chu kỳ khoảng 8 frame, nên chốt `talk` và `yawn_event=false`. Ở 331–359, khẩu hình mở lớn liên tục nhưng chỉ dài 29 frame, nên giữ trạng thái `yawn` và đặt sự kiện `false`.
-- **`c1`, frame 140–147 và 193–195.** Trong đoạn đầu chỉ mắt trái nhắm, nên dùng `eye=unknown`, `eyes_closed_event=unknown` và `asymmetric`. Trong đoạn sau hai mí khép trong ba frame, nên gán `eye=closed` và giữ sự kiện `false`.
+- **`c1`, frame 71–109 và 331–359.** Bản gán chính của A giữ đoạn 71–109 là `yawn` (`yawn_event=true`, 39f) và đoạn 331–359 là `yawn` nhưng chưa bật sự kiện (`yawn_event=false`, 29f < 30f), trong khi bản độc lập `c1-r2` của B gán 71–109 là `talk` và 331–359 bật `yawn_event=true`.
+- **`c1`, frame 140–147 và 193–195.** Trong đoạn đầu chỉ mắt trái nhắm, nên bản chính của A dùng `eye=unknown`, `eyes_closed_event=false` và `asymmetric`, còn bản `c1-r2` bật `eyes_closed_event=true` ở cả 140–147 lẫn 193–195.
 - **`c2`, frame 20–30, 267–295 và 334–337.** Hai đoạn `phone` dài 11 và 29 frame, đều dưới ngưỡng 30. Đoạn mắt nhắm dài 4 frame, dưới ngưỡng 16. Đã sửa cờ sự kiện theo các đoạn trạng thái đã quan sát.
 
-`compare --intersect` so bản chính với `c1-r2` trên 480 frame và ba ảnh. Hai bản khớp hoàn toàn trên 440/480 frame (91,67%). Sự kiện có TP=2, FP=3, FN=0 và F1=57,14%. Đoạn `pending` được loại khỏi phép so sự kiện ở cả hai bản. Landmark có 8/150 điểm bất đồng, gồm 4 điểm sống mũi thiếu ở bản độc lập tại frame 292 và 4 điểm vượt dung sai tọa độ ở frame 143. NME là 0,77% đường chéo box. Bản chính giữ các điểm của A tại hai ảnh này, còn số đo đồng thuận sử dụng các tọa độ và sự kiện độc lập của B.
+`compare --intersect` so bản chính với `c1-r2` trên 480 frame và ba ảnh. Hai bản khớp hoàn toàn trên 401/480 frame (83,54%, `frame_error_rate = 16,46%`). Sự kiện có TP=2, FP=3, FN=1 và F1=50,00%. Đoạn `pending` được loại khỏi phép so sự kiện ở cả hai bản. Landmark có 8/150 điểm bất đồng, gồm 4 điểm sống mũi thiếu ở bản độc lập tại frame 292 và 4 điểm vượt dung sai tọa độ ở frame 143. NME là 0,77% đường chéo box.
+
+## Phần mở rộng (Bonus: Option A + Option B)
+
+- **Option A — Geometry (`submission/bonus/geom_checker.py`)**: Kiểm tra cắt cạnh thực sự của đa giác kín, đảo ID góc/mí và môi trong vượt biên môi ngoài (chuẩn hóa theo kích thước mặt, không gắn cờ mắt nhắm/môi khép). Trên `work/after/` (600 điểm): **0 flags** (0 FP).
+- **Option B — Temporal (`submission/bonus/temporal_checker.py`)**: Phát hiện nhảy trạng thái 1–2f, sự kiện đứt đoạn, bất thường biên 15/16f & 29/30f và khoảng `unknown >= 3f`. Trên `work/after/`: **20 flags** (4 `X_TEMP_BOUNDARY_ANOMALY` gồm lỗi biên 12f tại `c1` 468–479 và 3 cảnh báo sát ngưỡng 15f/29f; 16 `X_TEMP_UNKNOWN_GAP` tương ứng các vùng `outside`/che khuất).
+- **Kiểm thử tự động (`pytest`)**: **6/6 tests PASS** (`Precision = 1.00`, `Recall = 1.00` trên benchmark synthetic). Chi tiết xem [FP_FN_ANALYSIS.md](bonus/FP_FN_ANALYSIS.md).
 
 ## Phạm vi kết quả
 

@@ -1,5 +1,6 @@
 clip_id,driver_id,event,start,end,start_pts_ms,end_pts_ms,duration_s,n_frames,partial_start,partial_end,status,source_export_sha256,guideline_version
-g01-c1,drv-g01,eyes_closed,18,33,600.000,1133.333,0.533333,16,0,0,confirmed,e6ed313bceec20a1b55ff83dbb1f78248ea81d5a461b238a9c504e1c2e9ebc22,dms-lab-v1.1
-g01-c1,drv-g01,eyes_closed,278,293,9266.667,9800.000,0.533333,16,0,0,confirmed,e6ed313bceec20a1b55ff83dbb1f78248ea81d5a461b238a9c504e1c2e9ebc22,dms-lab-v1.1
-g01-c1,drv-g01,eyes_closed,468,479,15600.000,16000.000,0.400000,12,0,1,pending,e6ed313bceec20a1b55ff83dbb1f78248ea81d5a461b238a9c504e1c2e9ebc22,dms-lab-v1.1
+g01-c1,drv-g01,yawn,71,109,2366.667,3666.667,1.300000,39,0,0,confirmed,47e592dd82fdb435713f84dc977749cb54ff6e9fb1ed047b4ddcfca1d3c76e65,dms-lab-v1.1
+g01-c1,drv-g01,eyes_closed,18,33,600.000,1133.333,0.533333,16,0,0,confirmed,47e592dd82fdb435713f84dc977749cb54ff6e9fb1ed047b4ddcfca1d3c76e65,dms-lab-v1.1
+g01-c1,drv-g01,eyes_closed,278,293,9266.667,9800.000,0.533333,16,0,0,confirmed,47e592dd82fdb435713f84dc977749cb54ff6e9fb1ed047b4ddcfca1d3c76e65,dms-lab-v1.1
+g01-c1,drv-g01,eyes_closed,468,479,15600.000,16000.000,0.400000,12,0,1,pending,47e592dd82fdb435713f84dc977749cb54ff6e9fb1ed047b4ddcfca1d3c76e65,dms-lab-v1.1
 g01-c3,drv-g01,yawn,282,311,9400.000,10400.000,1.000000,30,0,0,confirmed,cd5c258a3486013485c5c8fd3d331eafff0b237f8240aaf16e8e3264e694a7b2,dms-lab-v1.1

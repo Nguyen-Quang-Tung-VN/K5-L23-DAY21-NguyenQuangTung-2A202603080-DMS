@@ -6,10 +6,10 @@
       "exports": [
         "day21-g01-state-g01-c1.zip!annotations.xml"
       ],
-      "task_id": null,
+      "task_id": 33,
       "segments": [
         [
-          null,
+          31,
           0,
           479
         ]
@@ -58,11 +58,11 @@
   "image_tasks": [
     {
       "source": "day21-g01-landmark-g01-c1.zip!annotations.xml",
-      "task_id": null,
+      "task_id": 34,
       "job_id": null,
       "segments": [
         [
-          null,
+          32,
           0,
           3
         ]
@@ -98,12 +98,12 @@
   ],
   "tool": "dms_lab 1.1.0",
   "guideline_version": "dms-lab-v1.1",
-  "config": "C:\\AI Lab\\Lab Day 21\\config\\lab.yaml",
+  "config": "C:\\Users\\quang\\OneDrive\\Desktop\\AI\\K5-L23-DAY21-NguyenQuangTung-2A202603080-DMS\\config\\lab.yaml",
   "schema_sha256": {
     "taxonomy": "8479d7c145e683ff9c68848854a6c9dd02a03fb5d264261198bdc99b91d89ae4",
     "skeleton": "30bd53afe26e0d5a561c78eadfc644ae2260d55d114206274db8500d66629d52"
   },
-  "manifest_dir": "submission\\manifest",
+  "manifest_dir": "C:\\Users\\quang\\OneDrive\\Desktop\\AI\\K5-L23-DAY21-NguyenQuangTung-2A202603080-DMS\\data\\manifests",
   "manifest_sha256": {
     "clips.csv": "68483fe04394573ff2a9e460780261712337c4229d5a1d4c944f45c561cafa82",
     "frame_map.csv": "4dfaf2de2ee90d2b8f9766aaa50066b4665cc3c03f82cdcfa7cf00f6255bca8a",
@@ -112,9 +112,9 @@
   "inputs": [
     {
       "source": "day21-g01-landmark-g01-c1.zip!annotations.xml",
-      "sha256": "d131a40c812dbb5bfbd7ab01d31ab0918100a66fa45a2af936ab76fc5ff40477",
+      "sha256": "d40e1d471ae550025829d7c09b3b4a13d8c24cf6164f51415089e40c75752c2a",
       "kind": "images",
-      "task_id": null,
+      "task_id": 34,
       "job_id": null,
       "task_name": "day21-g01-landmark-g01-c1",
       "frames": [
@@ -148,9 +148,9 @@
     },
     {
       "source": "day21-g01-state-g01-c1.zip!annotations.xml",
-      "sha256": "e6ed313bceec20a1b55ff83dbb1f78248ea81d5a461b238a9c504e1c2e9ebc22",
+      "sha256": "47e592dd82fdb435713f84dc977749cb54ff6e9fb1ed047b4ddcfca1d3c76e65",
       "kind": "video",
-      "task_id": null,
+      "task_id": 33,
       "job_id": null,
       "task_name": "day21-g01-state-g01-c1",
       "frames": [
@@ -185,8 +185,8 @@
   ],
   "counts": {
     "states": 1440,
-    "events": 4,
-    "unknown": 22,
+    "events": 5,
+    "unknown": 21,
     "landmarks": 600,
     "faces": 12
   },

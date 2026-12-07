@@ -1,6 +1,6 @@
 {
-  "reference": "submission/normalized",
-  "prediction": "work/nhom73-final/normalized-overlap",
+  "reference": "C:\\Users\\quang\\OneDrive\\Desktop\\AI\\K5-L23-DAY21-NguyenQuangTung-2A202603080-DMS\\work\\after",
+  "prediction": "C:\\Users\\quang\\OneDrive\\Desktop\\AI\\K5-L23-DAY21-NguyenQuangTung-2A202603080-DMS\\work\\overlap",
   "intersect": true,
   "note": "If the reference is another annotator (not adjudicated gold) this is AGREEMENT, not accuracy.",
   "states": {
@@ -9,21 +9,22 @@
         "n": 480,
         "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
-        "agreement": 1.0,
-        "macro_f1": 1.0,
+        "agreement": 0.99375,
+        "macro_f1": 0.9761614519842882,
         "per_class_f1": {
-          "closed": 1.0,
-          "half": 1.0,
+          "closed": 0.9719626168224299,
+          "half": 0.9565217391304348,
           "open": 1.0
         },
         "per_class_recall": {
           "closed": 1.0,
-          "half": 1.0,
+          "half": 0.9166666666666666,
           "open": 1.0
         },
-        "cohen_kappa": 1.0,
+        "cohen_kappa": 0.9801893022232006,
         "confusion": {
-          "closed->closed": 55,
+          "closed->closed": 52,
+          "half->closed": 3,
           "half->half": 33,
           "open->open": 392
         }
@@ -32,21 +33,22 @@
         "n": 480,
         "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
-        "agreement": 1.0,
-        "macro_f1": 1.0,
+        "agreement": 0.99375,
+        "macro_f1": 0.9745182353878006,
         "per_class_f1": {
-          "closed": 1.0,
-          "half": 1.0,
+          "closed": 0.967032967032967,
+          "half": 0.9565217391304348,
           "open": 1.0
         },
         "per_class_recall": {
           "closed": 1.0,
-          "half": 1.0,
+          "half": 0.9166666666666666,
           "open": 1.0
         },
-        "cohen_kappa": 1.0,
+        "cohen_kappa": 0.978553556535208,
         "confusion": {
-          "closed->closed": 47,
+          "closed->closed": 44,
+          "half->closed": 3,
           "half->half": 33,
           "open->open": 400
         }
@@ -55,21 +57,22 @@
         "n": 472,
         "excluded_ref_unknown": 8,
         "unknown_agreement": 0,
-        "agreement": 1.0,
-        "macro_f1": 1.0,
+        "agreement": 0.9936440677966102,
+        "macro_f1": 0.9745182353878006,
         "per_class_f1": {
-          "closed": 1.0,
-          "half": 1.0,
+          "closed": 0.967032967032967,
+          "half": 0.9565217391304348,
           "open": 1.0
         },
         "per_class_recall": {
           "closed": 1.0,
-          "half": 1.0,
+          "half": 0.9166666666666666,
           "open": 1.0
         },
-        "cohen_kappa": 1.0,
+        "cohen_kappa": 0.9785011538928702,
         "confusion": {
-          "closed->closed": 47,
+          "closed->closed": 44,
+          "half->closed": 3,
           "half->half": 33,
           "open->open": 392
         }
@@ -78,22 +81,20 @@
         "n": 480,
         "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
-        "agreement": 1.0,
-        "macro_f1": 1.0,
+        "agreement": 0.91875,
+        "macro_f1": 0.7989690721649485,
         "per_class_f1": {
           "closed": 1.0,
-          "talk": 1.0,
-          "yawn": 1.0
+          "yawn": 0.5979381443298969
         },
         "per_class_recall": {
           "closed": 1.0,
-          "talk": 1.0,
-          "yawn": 1.0
+          "yawn": 0.4264705882352941
         },
-        "cohen_kappa": 1.0,
+        "cohen_kappa": 0.6810033399222956,
         "confusion": {
           "closed->closed": 412,
-          "talk->talk": 39,
+          "yawn->talk": 39,
           "yawn->yawn": 29
         }
       },
@@ -135,38 +136,41 @@
         "n": 480,
         "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
-        "agreement": 0.9395833333333333,
-        "macro_f1": 0.9688506981740065,
+        "agreement": 0.8583333333333333,
+        "macro_f1": 0.4618834080717489,
         "per_class_f1": {
-          "false": 0.9688506981740065
+          "false": 0.9237668161434978,
+          "true": 0.0
         },
         "per_class_recall": {
-          "false": 0.9395833333333333
+          "false": 0.9342403628117913,
+          "true": 0.0
         },
-        "cohen_kappa": 0.0,
+        "cohen_kappa": -0.07446178155243975,
         "confusion": {
-          "false->false": 451,
-          "false->true": 29
+          "false->false": 412,
+          "false->true": 29,
+          "true->false": 39
         }
       },
       "eyes_closed_event": {
-        "n": 472,
-        "excluded_ref_unknown": 8,
+        "n": 480,
+        "excluded_ref_unknown": 0,
         "unknown_agreement": 0,
-        "agreement": 0.9936440677966102,
-        "macro_f1": 0.98175798410265,
+        "agreement": 0.9770833333333333,
+        "macro_f1": 0.9380565234223771,
         "per_class_f1": {
-          "false": 0.9964830011723329,
-          "true": 0.967032967032967
+          "false": 0.9872241579558653,
+          "true": 0.888888888888889
         },
         "per_class_recall": {
-          "false": 0.9929906542056075,
+          "false": 0.9747706422018348,
           "true": 1.0
         },
-        "cohen_kappa": 0.9635201978565541,
+        "cohen_kappa": 0.8762886597938142,
         "confusion": {
           "false->false": 425,
-          "false->true": 3,
+          "false->true": 11,
           "true->true": 44
         }
       },
@@ -189,19 +193,19 @@
       }
     },
     "frames": 480,
-    "frames_any_error": 40,
-    "frame_error_rate": 0.08333333333333333
+    "frames_any_error": 79,
+    "frame_error_rate": 0.16458333333333333
   },
   "events": {
     "tp": 2,
     "fp": 3,
-    "fn": 0,
+    "fn": 1,
     "precision": 0.4,
-    "recall": 1.0,
-    "f1": 0.5714285714285715,
+    "recall": 0.6666666666666666,
+    "f1": 0.5,
     "boundary_violations": 0,
-    "event_error_rate": 0.6,
-    "n_units": 5,
+    "event_error_rate": 0.6666666666666666,
+    "n_units": 6,
     "pairs": [
       {
         "clip_id": "g01-c1",
@@ -264,7 +268,16 @@
         ]
       }
     ],
-    "false_negatives": [],
+    "false_negatives": [
+      {
+        "clip_id": "g01-c1",
+        "event": "yawn",
+        "ref": [
+          71,
+          109
+        ]
+      }
+    ],
     "excluded": {
       "ref_pending": 1,
       "pred_pending": 1

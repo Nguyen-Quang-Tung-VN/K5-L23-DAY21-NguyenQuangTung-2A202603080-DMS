@@ -1,0 +1,71 @@
+{
+  "note": "Automatic flags are review requests, not confirmed label errors. Confirmed errors require reviewer decisions.",
+  "meta": {
+    "rules": [
+      "X_TEMP_BOUNDARY_ANOMALY",
+      "X_TEMP_BROKEN_EVENT",
+      "X_TEMP_FLICKER",
+      "X_TEMP_UNKNOWN_GAP"
+    ],
+    "guideline_version": "dms-lab-v1.1",
+    "annotation_version": "440d9c5eee16,47e592dd82fd,8a7428982ca2,a66bd3f4ba91,cd5c258a3486,d40e1d471ae5",
+    "by_modality": {
+      "synthetic_rgb": 13,
+      "simulated_gray": 7
+    },
+    "by_scenario": {
+      "fatigue": 3,
+      "distraction": 7,
+      "occlusion": 10
+    },
+    "by_annotator": "n/a (set annotator_id in assignments.csv)"
+  },
+  "units_checked": {
+    "clips": 3,
+    "state_frames": 1440,
+    "state_frames_visible": 1432,
+    "state_frames_unknown_any": 80,
+    "events": 5,
+    "events_confirmed": 4,
+    "events_pending": 1,
+    "landmark_images": 12,
+    "landmark_faces": 12,
+    "landmark_points": 600
+  },
+  "flags_total": 20,
+  "by_severity": {
+    "blocker": 0,
+    "error": 1,
+    "review": 19
+  },
+  "by_rule": {
+    "X_TEMP_BOUNDARY_ANOMALY": 4,
+    "X_TEMP_UNKNOWN_GAP": 16
+  },
+  "by_rule_severity": {
+    "X_TEMP_BOUNDARY_ANOMALY": {
+      "error": 1,
+      "review": 3
+    },
+    "X_TEMP_UNKNOWN_GAP": {
+      "review": 16
+    }
+  },
+  "by_clip": {
+    "g01-c1": 3,
+    "g01-c2": 7,
+    "g01-c3": 10
+  },
+  "by_modality": {
+    "synthetic_rgb": 13,
+    "simulated_gray": 7
+  },
+  "by_scenario": {
+    "fatigue": 3,
+    "distraction": 7,
+    "occlusion": 10
+  },
+  "confirmed_errors": 0,
+  "blockers": 0,
+  "accuracy": "not_evaluated"
+}
