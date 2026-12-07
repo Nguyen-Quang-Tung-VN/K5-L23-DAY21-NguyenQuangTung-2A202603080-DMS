@@ -1,0 +1,19 @@
+﻿layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c3,g01-c3,pass,,480 frame có đúng một trạng thái tài xế. normalize không ghi lỗi schema hoặc trùng track.,AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+A,A2,g01-c3,,,,,,,68483fe04394
+A,A3,g01-c3,,,,,,,68483fe04394
+A,A4,g01-c3,g01-c3,pass,,clips.csv ghi synthetic_rgb cho g01-c3. Manifest của ảnh g01-c3r ghi rgb và lapa-test.,AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+A,A5,g01-c3,g01-c3,pass,,"Đã kiểm các frame có unknown/occluded trong states.csv, review_reason và can_review.",AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+A,A6,g01-c3,g01-c3_f00170.png,,VISIBILITY_MIN-bac52473f4,Đủ 7 cụm và 50 ID mỗi ảnh. Mắt trái ở frame 170 còn chờ C xác minh.,,,68483fe04394
+A,A7,g01-c3,,,,,,,68483fe04394
+A,A8,g01-c3,g01-c3,pass,,"Video dùng drv-g01, manifest có license_id và permission_ref. Ảnh LaPa khớp mặt chỉ định ở ba vùng cắt độc lập.",AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+B,B1,g01-c3,g01-c3,pass,,"events.csv có một interval 282–311, nằm trong clip 0–479.",AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+B,B2,g01-c3,g01-c3,pass,,Interval yawn của bản gán dài 30 frame. Đoạn eye=closed 15–29 dài 15 frame và không sinh sự kiện.,AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+B,B3,g01-c3,g01-c3,pass,,"states.csv ghi yawn_event=false ở 281, true ở 282 và 311, false ở 312.",AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+B,B4,g01-c3,,,,,,,68483fe04394
+B,B5,g01-c3,g01-c3,pass,,"events.csv có một interval. Kiểm lại sau khi xuất, không có đoạn cùng loại chồng nhau.",AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+B,B6,g01-c3,,,,,,,68483fe04394
+B,B7,g01-c3,g01-c3,pass,,Tạo lại states.csv và events.csv từ hai ZIP after đã làm sạch. Guideline dms-lab-v1.1.,AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
+A,A6,g01-c3r,,,,,,,68483fe04394
+A,A7,g01-c3r,,,,,,,68483fe04394
+A,A8,g01-c3r,g01-c3r,pass,,"Video dùng drv-g01, manifest có license_id và permission_ref. Ảnh LaPa khớp mặt chỉ định ở ba vùng cắt độc lập.",AI hỗ trợ C,2026-12-07T12:06:24+07:00,68483fe04394
